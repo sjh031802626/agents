@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>多 Agent 协作系统</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <h1>多 Agent 系统</h1>
+          <button class="btn primary" @click="createSession">+ 新会话</button>
+        </div>
+        <ul class="session-list">
+          <li
+            v-for="s in sessions"
+            :key="s.id"
+            class="session-item"
+            :class="{ active: s.id === currentSessionId }"
+            @click="openSession(s.id)"
+          >
+            <span class="dot"></span><span class="name">{{ s.title }}</span>
+          </li>
+        </ul>
+        <div class="agents-info">
+          <div class="agents-title">可用 Agent</div>
+          <ul class="agent-list">
+            <li v-for="a in agents" :key="a.id">
+              <span
+                class="agent-tag"
+                :style="{ background: agentColor(a.id) + '22', color: agentColor(a.id) }"
+                >@{{ a.id }}</span
+              >
+              <span class="agent-desc">{{ a.name }}：{{ a.description }}</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="session-title">{{ currentSessionId ? sessionTitle : '选择或新建会话' }}</div>
+          <div v-if="badge.show" class="badge" :class="badge.type === 'goal' ? 'goal' : 'expl'">
+            {{ badge.type === 'goal' ? '目标型' : '探索型' }}
+          </div>
+        </header>
+
+        <div class="timeline" ref="timelineEl">
+          <div v-if="!messages.length" class="empty-hint">
+            在下方输入框用 <code>@agentId</code> 指定 Agent 开始对话。<br />
+            例如：<code>@researcher 帮我调研一下多智能体系统的主流框架</code>
+          </div>
+          <template v-for="m in messages" :key="m.key">
+            <div v-if="m.type === 'user'" class="user-bubble">{{ m.text }}</div>
+            <div v-else-if="m.type === 'chip'" class="status-chip" :class="m.cls" v-html="m.html"></div>
+            <div
+              v-else-if="m.type === 'agent'"
+              class="agent-card"
+              :style="{ marginLeft: m.depth * 22 + 'px', borderLeftColor: agentColor(m.agentId) }"
+            >
+              <div class="agent-card-head">
+                <span
+                  class="agent-badge"
+                  :style="{ background: agentColor(m.agentId), color: '#fff' }"
+                  >@{{ m.agentId }}</span
+                >
+                <span class="agent-name">{{ m.agentName }}</span>
+                <span class="depth-tag">d{{ m.depth }}</span>
+                <span v-if="m.done" class="done-tag">已结束</span>
+                <span v-else class="typing-tag">生成中…</span>
+              </div>
+              <div class="agent-card-body">{{ m.text }}</div>
+            </div>
+          </template>
+        </div>
+
+        <div v-if="ac.show" class="autocomplete">
+          <div
+            v-for="(it, i) in ac.items"
+            :key="it.id"
+            class="ac-item"
+            :class="{ active: i === ac.active }"
+            @click="pickAutocomplete(it.id)"
+            @mouseenter="ac.active = i"
+          >
+            <b :style="{ color: agentColor(it.id) }">@{{ it.id }}</b> {{ it.name }} -
+            {{ it.description }}
+          </div>
+        </div>
+
+        <footer class="composer">
+          <textarea
+            v-model="input"
+            ref="inputEl"
+            class="msg-input"
+            placeholder="输入消息，行首 @agentId 调用指定 Agent…（Enter 发送，Shift+Enter 换行）"
+            rows="2"
+            @input="onInput"
+            @keydown="onKeydown"
+          ></textarea>
+          <button class="btn primary" :disabled="!canSend" @click="sendMessage">发送</button>
+        </footer>
+      </main>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

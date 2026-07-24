@@ -1,0 +1,347 @@
+:root {
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --panel-2: #273449;
+  --border: #334155;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #6366f1;
+  --accent-2: #3b82f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei',
+    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+code {
+  background: #334155;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: 'SF Mono', Menlo, monospace;
+  font-size: 12px;
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+}
+
+/* 侧栏 */
+.sidebar {
+  width: 240px;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+}
+.sidebar-head h1 {
+  font-size: 15px;
+  margin: 0 0 12px;
+}
+.btn {
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  padding: 7px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.btn:hover {
+  filter: brightness(1.15);
+}
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.session-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  flex: 1;
+  overflow-y: auto;
+}
+.session-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  color: var(--muted);
+}
+.session-item:hover {
+  background: var(--panel-2);
+}
+.session-item.active {
+  background: var(--panel-2);
+  color: var(--text);
+}
+.session-item .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-2);
+}
+.agents-info {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin-top: 12px;
+}
+.agents-title {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.agent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+}
+.agent-list li {
+  margin: 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.agent-tag {
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-family: monospace;
+  font-size: 11px;
+}
+.agent-desc {
+  color: var(--muted);
+}
+
+/* 主区 */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+}
+.topbar {
+  height: 50px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+}
+.session-title {
+  font-weight: 600;
+}
+.badge {
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+.badge.goal {
+  background: #1e3a8a;
+  color: #93c5fd;
+}
+.badge.expl {
+  background: #3b0764;
+  color: #d8b4fe;
+}
+.badge.hidden {
+  display: none;
+}
+
+/* 时间线 */
+.timeline {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.empty-hint {
+  color: var(--muted);
+  text-align: center;
+  margin-top: 60px;
+  line-height: 1.8;
+}
+.user-bubble {
+  align-self: flex-end;
+  background: var(--accent);
+  color: #fff;
+  padding: 9px 13px;
+  border-radius: 14px 14px 4px 14px;
+  max-width: 70%;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.turn-root {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-left: 2px dashed var(--border);
+  padding-left: 12px;
+  margin-left: 4px;
+}
+.agent-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-2);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.agent-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+.agent-badge {
+  font-family: monospace;
+  padding: 1px 7px;
+  border-radius: 5px;
+  font-size: 11px;
+}
+.agent-name {
+  font-weight: 600;
+}
+.depth-tag,
+.done-tag,
+.typing-tag {
+  color: var(--muted);
+  font-size: 11px;
+  margin-left: auto;
+}
+.typing-tag {
+  color: var(--accent-2);
+}
+.agent-card-body {
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.6;
+}
+.status-chip {
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--panel-2);
+  padding: 4px 10px;
+  border-radius: 6px;
+  align-self: flex-start;
+  max-width: 90%;
+  word-break: break-word;
+}
+.status-chip.call {
+  border-left: 3px solid var(--accent-2);
+}
+.status-chip.satisfied {
+  color: #86efac;
+}
+.status-chip.unsatisfied {
+  color: #fca5a5;
+}
+.status-chip.uncertain {
+  color: #fde68a;
+}
+.status-chip.done {
+  color: #86efac;
+}
+.status-chip.escalate {
+  color: #fde68a;
+  border-left: 3px solid #f59e0b;
+}
+.status-chip.nudge {
+  border-left: 3px solid #8b5cf6;
+}
+.status-chip.err {
+  color: #fca5a5;
+  border-left: 3px solid #ef4444;
+}
+
+/* 输入 */
+.composer {
+  border-top: 1px solid var(--border);
+  padding: 12px 18px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  position: relative;
+}
+.msg-input {
+  flex: 1;
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 10px 12px;
+  resize: none;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.msg-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.autocomplete {
+  position: absolute;
+  bottom: 78px;
+  left: 18px;
+  right: 110px;
+  max-height: 220px;
+  overflow-y: auto;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+}
+.autocomplete.hidden {
+  display: none;
+}
+.ac-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.ac-item:hover,
+.ac-item.active {
+  background: var(--accent);
+}
+.ac-item b {
+  font-family: monospace;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
